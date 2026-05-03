@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Healora - AI-powered Healthcare Dashboard to mitigate workforce shortages and discharge delays.">
+    <title>Healora | Live Operational Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body data-theme="dark">
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <img src="logo-icon.png" alt="Healora Logo" class="logo-image">
+                    <span class="logo-wordmark">Healora</span>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="index.html" class="nav-item active">
+                    <i class="ph ph-squares-four"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="bed-management.html" class="nav-item">
+                    <i class="ph ph-bed"></i>
+                    <span>Bed Management</span>
+                </a>
+                <a href="pharmacy-alerts.html" class="nav-item">
+                    <i class="ph ph-pill"></i>
+                    <span>Pharmacy Alerts</span>
+                </a>
+                <a href="ai-predictions.html" class="nav-item">
+                    <i class="ph ph-brain"></i>
+                    <span>AI Predictions</span>
+                </a>
+                <a href="staff-distribution.html" class="nav-item">
+                    <i class="ph ph-users"></i>
+                    <span>Staff Distribution</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="security-badge">
+                    <i class="ph ph-shield-check"></i>
+                    <span>HIPAA Compliant</span>
+                </div>
+                <div class="user-profile">
+                    <img src="https://ui-avatars.com/api/?name=Dr+Aziz&background=0D8ABC&color=fff" alt="User" class="avatar">
+                    <div class="user-info">
+                        <span class="user-name">Dr. Abdaziz Alomar</span>
+                        <span class="user-role">Clinical Lead</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-header">
+                <div class="header-title">
+                    <h1>Live Operational Dashboard</h1>
+                    <p class="subtitle">Real-time hospital capacity and AI discharge predictions</p>
+                </div>
+                <div class="header-actions">
+                    <button class="icon-btn theme-toggle" title="Toggle Theme" id="theme-toggle-btn">
+                        <i class="ph ph-sun"></i>
+                    </button>
+                    <div class="live-indicator">
+                        <span class="pulse-dot"></span>
+                        HL7 FHIR Sync Active
+                    </div>
+                    <button class="icon-btn" title="Notifications">
+                        <i class="ph ph-bell"></i>
+                        <span class="badge">3</span>
+                    </button>
+                    <button class="btn btn-primary">
+                        <i class="ph ph-plus"></i> New Triage
+                    </button>
+                </div>
+            </header>
+
+            <section class="kpi-grid">
+                <div class="kpi-card glass-panel">
+                    <div class="kpi-icon blue"><i class="ph ph-bed"></i></div>
+                    <div class="kpi-data">
+                        <h3>Total Occupancy</h3>
+                        <div class="kpi-value"><span class="value">92%</span><span class="trend down"><i class="ph ph-trend-down"></i> -2%</span></div>
+                        <p class="kpi-label">138 / 150 Beds</p>
+                    </div>
+                </div>
+
+                <div class="kpi-card glass-panel">
+                    <div class="kpi-icon purple"><i class="ph ph-clock"></i></div>
+                    <div class="kpi-data">
+                        <h3>Avg Discharge Delay</h3>
+                        <div class="kpi-value"><span class="value">1.2h</span><span class="trend down"><i class="ph ph-trend-down"></i> -0.5h</span></div>
+                        <p class="kpi-label">AI prediction improving flow</p>
+                    </div>
+                </div>
+
+                <div class="kpi-card glass-panel">
+                    <div class="kpi-icon green"><i class="ph ph-check-circle"></i></div>
+                    <div class="kpi-data">
+                        <h3>Pending Discharges</h3>
+                        <div class="kpi-value"><span class="value" id="pending-discharges">14</span><span class="trend up"><i class="ph ph-trend-up"></i> Next 2 hrs</span></div>
+                        <p class="kpi-label">Pharmacy prep initiated</p>
+                    </div>
+                </div>
+                
+                <div class="kpi-card glass-panel">
+                    <div class="kpi-icon orange"><i class="ph ph-warning-circle"></i></div>
+                    <div class="kpi-data">
+                        <h3>ER Wait Time</h3>
+                        <div class="kpi-value"><span class="value">45m</span><span class="trend up text-orange"><i class="ph ph-trend-up"></i> +5m</span></div>
+                        <p class="kpi-label">High influx detected</p>
+                    </div>
+                </div>
+            </section>
+
+            <div class="dashboard-grid">
+                <section class="action-hub glass-panel panel-span-2">
+                    <div class="panel-header">
+                        <h2>Smart Action Hub</h2>
+                        <span class="ai-badge"><i class="ph ph-sparkle"></i> AI Recommendations</span>
+                    </div>
+                    <div class="action-cards" id="action-hub-container"></div>
+                </section>
+
+                <section class="prediction-chart glass-panel">
+                    <div class="panel-header">
+                        <h2>Discharge Forecast</h2>
+                        <button class="icon-btn"><i class="ph ph-dots-three"></i></button>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="dischargeChart"></canvas>
+                    </div>
+                </section>
+
+                <section class="patient-flow glass-panel panel-span-3">
+                    <div class="panel-header">
+                        <h2>Active Patient Flow & AI Predictions</h2>
+                        <div class="filter-group">
+                            <button class="filter-btn active">All</button>
+                            <button class="filter-btn">Critical</button>
+                            <button class="filter-btn">Discharging Soon</button>
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table class="flow-table">
+                            <thead>
+                                <tr>
+                                    <th>Patient ID</th>
+                                    <th>Ward / Bed</th>
+                                    <th>Triage Level</th>
+                                    <th>AI Status Prediction</th>
+                                    <th>Est. Discharge</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="patient-table-body"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

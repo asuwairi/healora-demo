@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Healora | Pharmacy Alerts</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body data-theme="dark">
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <img src="logo-icon.png" alt="Healora Logo" class="logo-image">
+                    <span class="logo-wordmark">Healora</span>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="index.html" class="nav-item">
+                    <i class="ph ph-squares-four"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="bed-management.html" class="nav-item">
+                    <i class="ph ph-bed"></i>
+                    <span>Bed Management</span>
+                </a>
+                <a href="pharmacy-alerts.html" class="nav-item active">
+                    <i class="ph ph-pill"></i>
+                    <span>Pharmacy Alerts</span>
+                </a>
+                <a href="ai-predictions.html" class="nav-item">
+                    <i class="ph ph-brain"></i>
+                    <span>AI Predictions</span>
+                </a>
+                <a href="staff-distribution.html" class="nav-item">
+                    <i class="ph ph-users"></i>
+                    <span>Staff Distribution</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="security-badge">
+                    <i class="ph ph-shield-check"></i>
+                    <span>HIPAA Compliant</span>
+                </div>
+                <div class="user-profile">
+                    <img src="https://ui-avatars.com/api/?name=Dr+Aziz&background=0D8ABC&color=fff" alt="User" class="avatar">
+                    <div class="user-info">
+                        <span class="user-name">Dr. Abdaziz Alomar</span>
+                        <span class="user-role">Clinical Lead</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="header-title">
+                    <h1>Pharmacy Alerts</h1>
+                    <p class="subtitle">AI-prioritized medication preparation for discharge flow</p>
+                </div>
+                <div class="header-actions">
+                    <button class="icon-btn theme-toggle" title="Toggle Theme" id="theme-toggle-btn">
+                        <i class="ph ph-sun"></i>
+                    </button>
+                    <div class="live-indicator">
+                        <span class="pulse-dot"></span>
+                        Sync Active
+                    </div>
+                </div>
+            </header>
+
+            <section class="kpi-grid">
+                <div class="kpi-card glass-panel">
+                    <div class="kpi-icon orange">
+                        <i class="ph ph-pill"></i>
+                    </div>
+                    <div class="kpi-data">
+                        <h3>Pending Prescriptions</h3>
+                        <div class="kpi-value"><span class="value">24</span></div>
+                        <p class="kpi-label">Discharge dependent</p>
+                    </div>
+                </div>
+                <div class="kpi-card glass-panel">
+                    <div class="kpi-icon red">
+                        <i class="ph ph-lightning"></i>
+                    </div>
+                    <div class="kpi-data">
+                        <h3>STAT Orders</h3>
+                        <div class="kpi-value"><span class="value">3</span></div>
+                        <p class="kpi-label" style="color: var(--danger)">Action required</p>
+                    </div>
+                </div>
+                <div class="kpi-card glass-panel">
+                    <div class="kpi-icon blue">
+                        <i class="ph ph-clock"></i>
+                    </div>
+                    <div class="kpi-data">
+                        <h3>Avg Prep Time</h3>
+                        <div class="kpi-value"><span class="value">14m</span></div>
+                        <p class="kpi-label">Target: < 15m</p>
+                    </div>
+                </div>
+                <div class="kpi-card glass-panel">
+                    <div class="kpi-icon purple">
+                        <i class="ph ph-warning-octagon"></i>
+                    </div>
+                    <div class="kpi-data">
+                        <h3>Low Stock Alerts</h3>
+                        <div class="kpi-value"><span class="value">2</span></div>
+                        <p class="kpi-label">Review inventory</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="patient-flow glass-panel">
+                <div class="panel-header">
+                    <h2>AI Prioritized Prep Queue</h2>
+                    <span class="ai-badge"><i class="ph ph-sparkle"></i> Sorted by discharge urgency</span>
+                </div>
+                <div class="table-container">
+                    <table class="flow-table">
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Patient / Ward</th>
+                                <th>Medications</th>
+                                <th>AI Priority</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>RX-8842</strong></td>
+                                <td>Pt. #1024 / ICU</td>
+                                <td>Amoxicillin 500mg, Paracetamol</td>
+                                <td class="triage-level triage-1">High (Discharging Soon)</td>
+                                <td><span class="status-pill status-prep">Processing</span></td>
+                                <td><button class="btn-small">Complete</button></td>
+                            </tr>
+                            <tr>
+                                <td><strong>RX-8843</strong></td>
+                                <td>Pt. #1027 / Ward B</td>
+                                <td>Atorvastatin 20mg</td>
+                                <td class="triage-level triage-2">Medium</td>
+                                <td><span class="status-pill" style="background: rgba(245, 158, 11, 0.15); color: #FBBF24;">Queued</span></td>
+                                <td><button class="btn-small">Start Prep</button></td>
+                            </tr>
+                            <tr>
+                                <td><strong>RX-8845</strong></td>
+                                <td>Pt. #1041 / ER</td>
+                                <td>Epinephrine STAT</td>
+                                <td class="triage-level triage-1">Critical (STAT)</td>
+                                <td><span class="status-pill status-critical">Awaiting</span></td>
+                                <td><button class="btn-small" style="background: var(--danger); border-color: var(--danger);">Dispense Now</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Healora | Staff Distribution</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body data-theme="dark">
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <img src="logo-icon.png" alt="Healora Logo" class="logo-image">
+                    <span class="logo-wordmark">Healora</span>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="index.html" class="nav-item">
+                    <i class="ph ph-squares-four"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="bed-management.html" class="nav-item">
+                    <i class="ph ph-bed"></i>
+                    <span>Bed Management</span>
+                </a>
+                <a href="pharmacy-alerts.html" class="nav-item">
+                    <i class="ph ph-pill"></i>
+                    <span>Pharmacy Alerts</span>
+                </a>
+                <a href="ai-predictions.html" class="nav-item">
+                    <i class="ph ph-brain"></i>
+                    <span>AI Predictions</span>
+                </a>
+                <a href="staff-distribution.html" class="nav-item active">
+                    <i class="ph ph-users"></i>
+                    <span>Staff Distribution</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="security-badge">
+                    <i class="ph ph-shield-check"></i>
+                    <span>HIPAA Compliant</span>
+                </div>
+                <div class="user-profile">
+                    <img src="https://ui-avatars.com/api/?name=Dr+Aziz&background=0D8ABC&color=fff" alt="User" class="avatar">
+                    <div class="user-info">
+                        <span class="user-name">Dr. Abdaziz Alomar</span>
+                        <span class="user-role">Clinical Lead</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="header-title">
+                    <h1>Staff Distribution & Workload</h1>
+                    <p class="subtitle">AI-assisted dynamic workforce allocation to prevent fatigue</p>
+                </div>
+                <div class="header-actions">
+                    <button class="icon-btn theme-toggle" title="Toggle Theme" id="theme-toggle-btn">
+                        <i class="ph ph-sun"></i>
+                    </button>
+                    <button class="btn btn-primary">
+                        <i class="ph ph-calendar-plus"></i> Call On-Demand Staff
+                    </button>
+                </div>
+            </header>
+
+            <section class="kpi-grid">
+                <div class="kpi-card glass-panel">
+                    <div class="kpi-icon blue">
+                        <i class="ph ph-users-three"></i>
+                    </div>
+                    <div class="kpi-data">
+                        <h3>Active Staff On Shift</h3>
+                        <div class="kpi-value"><span class="value">84</span></div>
+                        <p class="kpi-label">Doctors, Nurses, Support</p>
+                    </div>
+                </div>
+                <div class="kpi-card glass-panel">
+                    <div class="kpi-icon orange">
+                        <i class="ph ph-battery-warning"></i>
+                    </div>
+                    <div class="kpi-data">
+                        <h3>Fatigue Alerts</h3>
+                        <div class="kpi-value"><span class="value">2</span></div>
+                        <p class="kpi-label">Staff nearing 12h shift</p>
+                    </div>
+                </div>
+            </section>
+
+            <div class="dashboard-grid">
+                <section class="glass-panel panel-span-3" style="height: 400px; display: flex; flex-direction: column;">
+                    <div class="panel-header">
+                        <h2>Department Load vs AI Requirement</h2>
+                    </div>
+                    <div style="flex: 1; padding: 20px;">
+                        <canvas id="staff-chart"></canvas>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
